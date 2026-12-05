@@ -117,11 +117,16 @@ class _HomeBody extends StatelessWidget {
                     onDislike: dislike,
                     onOpenDetails: openDetails,
                   ),
-                  if (state.isActionInProgress)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 12),
-                      child: LinearProgressIndicator(),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 4,
+                      child: state.isActionInProgress
+                          ? const LinearProgressIndicator(minHeight: 4)
+                          : null,
                     ),
+                  ),
                   if (errorMessage != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 12),
@@ -258,7 +263,6 @@ class _ActionPanel extends StatelessWidget {
             key: const ValueKey('dislike_button'),
             onPressed: onDislike,
             icon: const Icon(Icons.close),
-            tooltip: 'Пропустить',
           ),
         ),
         Semantics(
@@ -271,7 +275,6 @@ class _ActionPanel extends StatelessWidget {
             key: const ValueKey('like_button'),
             onPressed: onLike,
             icon: const Icon(Icons.favorite),
-            tooltip: 'Нравится',
           ),
         ),
       ],

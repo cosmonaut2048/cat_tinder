@@ -8,14 +8,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/core/errors/app_exception.dart';
-import '../lib/core/network/api_client.dart';
-import '../lib/data/models/cat_image.dart';
-import '../lib/data/repositories/cat_repository.dart';
-import '../lib/main.dart';
+import 'package:cat_tinder/core/errors/app_exception.dart';
+import 'package:cat_tinder/core/network/api_client.dart';
+import 'package:cat_tinder/data/models/cat_image.dart';
+import 'package:cat_tinder/data/repositories/cat_repository.dart';
+import 'package:cat_tinder/main.dart';
 
 class _FailingCatRepository extends CatRepository {
-  _FailingCatRepository(ApiClient client) : super(client);
+  _FailingCatRepository(super.client);
 
   @override
   Future<CatImage> fetchRandomCat() async {

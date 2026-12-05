@@ -1,16 +1,30 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static ThemeData get light {
+  static ThemeData get dark {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: Colors.deepPurple,
-      brightness: Brightness.light,
+      seedColor: Colors.orange,
+      brightness: Brightness.dark,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colorScheme.surface,
+
+      textTheme: const TextTheme(
+        headlineMedium: TextStyle(
+          fontSize: 26,
+          fontWeight: FontWeight.bold,
+        ),
+        titleLarge: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 16,
+        ),
+      ),
 
       appBarTheme: AppBarTheme(
         centerTitle: true,
@@ -21,7 +35,7 @@ class AppTheme {
       cardTheme: CardThemeData(
         elevation: 3,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -52,7 +66,7 @@ class AppTheme {
 
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
   }

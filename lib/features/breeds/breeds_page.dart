@@ -90,22 +90,26 @@ class _BreedsView extends StatelessWidget {
           _ErrorBanner(message: state.errorMessage!, onRetry: controller.retry),
 
         Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.all(16),
-            itemCount: state.breeds.length,
-            separatorBuilder: (_, _) {
-              return const SizedBox(height: 8);
-            },
-            itemBuilder: (context, index) {
-              final breed = state.breeds[index];
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  itemCount: state.breeds.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final breed = state.breeds[index];
 
-              return _BreedListItem(
-                breed: breed,
-                onTap: () {
-                  _showBreedDetails(context, breed);
-                },
-              );
-            },
+                    return _BreedListItem(
+                      breed: breed,
+                      onTap: () => _showBreedDetails(context, breed),
+                    );
+                  },
+                ),
+              ),
+            ),
           ),
         ),
       ],

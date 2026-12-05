@@ -22,7 +22,7 @@ class CatTinderApp extends StatelessWidget {
     return MaterialApp(
       title: 'Кототиндер',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
+      theme: AppTheme.dark,
       home: MainShell(repository: repository),
     );
   }

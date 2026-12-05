@@ -34,6 +34,10 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final barColor =
+        theme.bottomNavigationBarTheme.backgroundColor ?? theme.colorScheme.surface;
+
     return Scaffold(
       body: IndexedStack(
         index: _currentIndex,
@@ -45,26 +49,47 @@ class _MainShellState extends State<MainShell> {
           ),
         ],
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        items: [
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Коты',
-          ),
-          BottomNavigationBarItem(
-            icon: Semantics(
-              identifier: 'breeds_tab',
-              child: const Icon(Icons.list),
+      bottomNavigationBar: Material(
+        color: barColor,
+        elevation: theme.bottomNavigationBarTheme.elevation ?? 8,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Theme(
+              data: Theme.of(context).copyWith(
+                splashFactory: NoSplash.splashFactory,
+                highlightColor: Colors.transparent,
+              ),
+              child: BottomNavigationBar(
+                type: BottomNavigationBarType.fixed,
+                backgroundColor: barColor,
+                elevation: 0,
+                showSelectedLabels: false,
+                showUnselectedLabels: false,
+                currentIndex: _currentIndex,
+                onTap: (index) {
+                  setState(() {
+                    _currentIndex = index;
+                  });
+                },
+                items: [
+                  const BottomNavigationBarItem(
+                    icon: Icon(Icons.home),
+                    label: 'Коты',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Semantics(
+                      identifier: 'breeds_tab',
+                      child: const Icon(Icons.list),
+                    ),
+                    label: 'Породы',
+                  ),
+                ],
+              ),
             ),
-            label: 'Породы',
           ),
-        ],
+        ),
       ),
     );
   }
